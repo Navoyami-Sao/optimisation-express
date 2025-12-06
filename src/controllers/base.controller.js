@@ -48,4 +48,11 @@ export class BaseController {
         };
         return data
     }
+
+    async _isExist(property,message){
+        const existData = await this.model.findOne(property)
+        if(existData){
+            throw new ApiError(`${message} already exist `, 409)
+        }
+    }
 }

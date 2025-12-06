@@ -6,10 +6,7 @@ import { successRes } from "../utils/success-response.js";
 
 export class CategoryController extends BaseController {
     create = catchAsync(async (req, res) => {
-        const existCategory = await Category.findOne({ name: req.body?.name });
-        if (existCategory) {
-            throw new ApiError('Category name already exist', 409)
-        }
+        await this._isExist(req.body?.name, 'Category');
         const category = await Category.create(req.body);
         return successRes(res, category, 201)
     })
